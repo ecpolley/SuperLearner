@@ -46,7 +46,7 @@ Logical; TRUE for printing progress during the computation (helpful for debuggin
 A list of parameters to control the estimation process. Parameters include \code{saveFitLibrary} and \code{trimLogit}. See \code{\link{SuperLearner.control}} for details.
 }
   \item{cvControl}{
-A list of parameters to control the outer cross-validation process. The outer cross-validation is the sample spliting for evaluating the SuperLearner. Parameters include \code{V}, \code{stratifyCV}, \code{shuffle} and \code{validRows}. See \code{\link{SuperLearner.CV.control}} for details.
+A list of parameters to control the outer cross-validation process. The outer cross-validation is the sample spliting for evaluating the SuperLearner. Parameters include \code{V}, \code{stratifyCV}, \code{shuffle} and \code{validRows}. See \code{\link{SuperLearner.CV.control}} for details. When \code{validRows} is not specified and \code{V} exceeds \code{nrow(X)} (or \code{length(unique(id))} when \code{id} is provided), \code{V} is set to that upper bound with a warning (leave-one-out cross-validation when \code{id} is \code{NULL}). Note that when \code{stratifyCV = TRUE}, \code{\link{CVFolds}} errors if \code{id} is provided or if \code{V} exceeds the count of either binary outcome class.
 }
   \item{innerCvControl}{
 A list of lists of parameters to control the inner cross-validation process. It should have \code{V} elements in the list, each a valid \code{cvControl} list. If only a single value, then replicated across all folds. The inner cross-validation are the values passed to each of the \code{V} \code{SuperLearner} calls. Parameters include \code{V}, \code{stratifyCV}, \code{shuffle} and \code{validRows}. See \code{\link{SuperLearner.CV.control}} for details.

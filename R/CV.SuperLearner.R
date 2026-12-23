@@ -16,6 +16,15 @@ CV.SuperLearner <- function(Y, X, V = NULL, family = gaussian(), SL.library, met
 	  # backward compatibility to not remove the V
 	  cvControl$V <- V
   }
+  if(is.null(cvControl$validRows)) {
+    maxV <- if(is.null(id)) N else length(unique(id))
+    if(isTRUE(cvControl$V > maxV)) {
+      warning(paste0("V (", cvControl$V, ") is greater than ",
+                     if(is.null(id)) "nrow(X)" else "length(unique(id))",
+                     " (", maxV, "); setting V = ", maxV))
+      cvControl$V <- maxV
+    }
+  }
   folds <- CVFolds(N = N, id = id, Y = Y, cvControl = cvControl)
   V <- cvControl$V  # save this because it appears in the output value
 
