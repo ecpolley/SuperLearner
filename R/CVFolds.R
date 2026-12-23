@@ -24,8 +24,8 @@ CVFolds <- function(N, id, Y, cvControl){
 			} else {
 				n.id <- length(unique(id))
 				id.split <- split(sample(1:n.id), rep(1:V, length=n.id))
-				validRows <- vector("list", V)
-				for(v in seq(V)) {
+				validRows <- vector("list", length(id.split))
+				for(v in seq_along(id.split)) {
 					validRows[[v]] <- which(id %in% unique(id)[id.split[[v]]])
 				}
 			}
@@ -35,8 +35,8 @@ CVFolds <- function(N, id, Y, cvControl){
 			} else {
 				n.id <- length(unique(id))
 				id.split <- split(1:n.id, rep(1:V, length=n.id))
-				validRows <- vector("list", V)
-				for(v in seq(V)) {
+				validRows <- vector("list", length(id.split))
+				for(v in seq_along(id.split)) {
 					validRows[[v]] <- which(id %in% unique(id)[id.split[[v]]])
 				}
 			}

@@ -45,7 +45,7 @@ Optional observation weights variable. As with \code{id} above, \code{obsWeights
 A list of parameters to control the estimation process. Parameters include \code{saveFitLibrary} and \code{trimLogit}. See \code{\link{SuperLearner.control}} for details.
 }
   \item{cvControl}{
-A list of parameters to control the cross-validation process. Parameters include \code{V}, \code{stratifyCV}, \code{shuffle} and \code{validRows}. See \code{\link{SuperLearner.CV.control}} for details.
+A list of parameters to control the cross-validation process. Parameters include \code{V}, \code{stratifyCV}, \code{shuffle} and \code{validRows}. See \code{\link{SuperLearner.CV.control}} for details. When \code{validRows} is not specified and \code{stratifyCV = FALSE}, if \code{V} exceeds \code{nrow(X)} (when \code{id} is \code{NULL}), leave-one-out cross-validation is performed with \code{nrow(X)} folds; if \code{id} is provided and \code{V} exceeds \code{length(unique(id))}, \code{length(unique(id))} cluster folds are created. When \code{stratifyCV = TRUE}, \code{\link{CVFolds}} errors if \code{id} is provided or if \code{V} exceeds the count of either binary outcome class.
 }
 
   \item{env}{
